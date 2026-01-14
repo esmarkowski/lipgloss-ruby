@@ -4,14 +4,10 @@ source "https://rubygems.org"
 
 gemspec
 
-# Optional local development overrides (monorepo).
+# Local development (monorepo)
 #
-# By default we rely on RubyGems (or locally installed gems) so this Gemfile is
-# portable. To use sibling checkout in this workspace:
-#   CHARM_RUBY_USE_PATH=1 bundle install
-if ENV["CHARM_RUBY_USE_PATH"] == "1"
-  gem "charm-native", path: "../charm-native"
-end
+# Prefer Bundler's local override instead of hardcoding `path:` dependencies:
+#   bundle config set local.charm-native ../charm-native
 
 gem "irb"
 gem "maxitest", "~> 7.0"
