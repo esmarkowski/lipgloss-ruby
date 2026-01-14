@@ -3,12 +3,7 @@
 
 require_relative "lipgloss/version"
 
-begin
-  major, minor, _patch = RUBY_VERSION.split(".") #: [String, String, String]
-  require_relative "lipgloss/#{major}.#{minor}/lipgloss"
-rescue LoadError
-  require_relative "lipgloss/lipgloss"
-end
+require "charm/native"
 
 require_relative "lipgloss/position"
 require_relative "lipgloss/border"

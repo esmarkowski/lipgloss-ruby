@@ -23,12 +23,10 @@ Gem::Specification.new do |spec|
     "lipgloss.gemspec",
     "LICENSE.txt",
     "README.md",
-    "lib/**/*.rb",
-    "ext/**/*.{c,h,rb}",
-    "go/**/*.{go,mod,sum}",
-    "go/build/**/*"
+    "lib/**/*.rb"
   ]
 
   spec.require_paths = ["lib"]
-  spec.extensions = ["ext/lipgloss/extconf.rb"]
+
+  spec.add_dependency "charm-native", "~> 0.1"
 end
